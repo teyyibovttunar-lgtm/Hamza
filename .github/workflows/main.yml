@@ -91,7 +91,10 @@ jobs:
           Write-Host "`n=== RDP ACCESS ==="
           Write-Host "Address: $env:TAILSCALE_IP"
           Write-Host "Username: RDP"
-          Write-Host "Password: $(echo$env:RDP_CREDS)"ama 
+          if ([string]::IsNullOrWhiteSpace($env:RDP_CREDS)) {
+    throw "RDP_CREDS secret is missing"
+}
+Write-Host "RDP credentials are configured."
           Write-Host "==================`n"
           # Keep runner active indefinitely (or until manually cancelled)
           while ($true) {
